@@ -131,12 +131,50 @@
   color: #1e293b;
 }
 
+/* Textbook Figure & Diagram Constraints */
+.tiptap-editor img,
 .tiptap-editor .ProseMirror img {
-  max-width: 100%;
+  display: block;
+  max-width: 460px;
+  max-height: 340px;
+  width: auto;
   height: auto;
-  border-radius: 0.5rem;
-  margin: 1rem 0;
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  object-fit: contain;
+  margin: 1.5rem auto;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  padding: 0.35rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  transition: all 0.2s ease-in-out;
+}
+
+.tiptap-editor .ProseMirror img:hover {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+}
+
+.tiptap-editor .ProseMirror img.ProseMirror-selectednode {
+  outline: 3px solid #6366f1;
+  outline-offset: 3px;
+}
+
+/* Size presets for figures */
+.tiptap-editor img[data-size="small"],
+.tiptap-editor .ProseMirror img[data-size="small"] {
+  max-width: 260px;
+  max-height: 200px;
+}
+
+.tiptap-editor img[data-size="medium"],
+.tiptap-editor .ProseMirror img[data-size="medium"] {
+  max-width: 460px;
+  max-height: 340px;
+}
+
+.tiptap-editor img[data-size="large"],
+.tiptap-editor .ProseMirror img[data-size="large"] {
+  max-width: 680px;
+  max-height: 480px;
 }
 
 /* Glassmorphism helpers */

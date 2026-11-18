@@ -51,6 +51,24 @@ interface SectionEditorViewProps {
   onBack: () => void;
 }
 
+const TextbookImage = Image.extend({
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      size: {
+        default: 'medium',
+        rendered: true,
+        parseHTML: (element: HTMLElement) => element.getAttribute('data-size') || 'medium',
+        renderHTML: (attributes: Record<string, any>) => {
+          return {
+            'data-size': attributes.size || 'medium',
+          };
+        },
+      },
+    };
+  },
+});
+
 export const SectionEditorView: React.FC<SectionEditorViewProps> = ({ sectionId, onBack }) => {
   const [section, setSection] = useState<Section | null>(null);
   const [contribution, setContribution] = useState<Contribution | null>(null);
@@ -89,7 +107,7 @@ export const SectionEditorView: React.FC<SectionEditorViewProps> = ({ sectionId,
       TableRow,
       TableHeader,
       TableCell,
-      Image.configure({ inline: false, allowBase64: true }),
+      TextbookImage.configure({ inline: false, allowBase64: true }),
       Link.configure({ openOnClick: false }),
       Placeholder.configure({
         placeholder: 'Write structured teaching guidance, vernacular examples, or paste formatted content...'
@@ -504,10 +522,13 @@ export const SectionEditorView: React.FC<SectionEditorViewProps> = ({ sectionId,
                 <span className="text-xs">Math</span>
               </button>
 
-              {/* Image upload */}
+              {/* Image upload & Size Presets */}
               <button
+                type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="p-1.5 rounded-lg text-slate-700 hover:bg-slate-200 text-sm transition-all flex items-center gap-1"
+                className={`p-1.5 rounded-lg text-sm transition-all flex items-center gap-1 ${
+                  editor.isActive('image') ? 'bg-indigo-100 text-indigo-700' : 'text-slate-700 hover:bg-slate-200'
+                }`}
                 title="Upload / Insert Diagram Image"
               >
                 <ImageIcon className="w-4 h-4" />
@@ -519,6 +540,49 @@ export const SectionEditorView: React.FC<SectionEditorViewProps> = ({ sectionId,
                 accept="image/*"
                 className="hidden"
               />
+
+              {/* Dynamic Image Size Selector when an image is focused/selected */}
+              {editor.isActive('image') && (
+                <div className="flex items-center gap-1 bg-indigo-50 border border-indigo-200/90 px-2 py-0.5 rounded-lg text-xs animate-fadeIn">
+                  <span className="text-[10px] font-bold text-indigo-700 uppercase tracking-wider mr-0.5">Fig Size:</span>
+                  <button
+                    type="button"
+                    onClick={() => editor.chain().focus().updateAttributes('image', { size: 'small' }).run()}
+                    className={`px-1.5 py-0.5 rounded text-[11px] font-semibold transition-all ${
+                      editor.getAttributes('image').size === 'small'
+                        ? 'bg-indigo-600 text-white shadow-2xs'
+                        : 'text-indigo-700 hover:bg-indigo-100'
+                    }`}
+                    title="Small (260px - e.g. single formula or shape)"
+                  >
+                    Small
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => editor.chain().focus().updateAttributes('image', { size: 'medium' }).run()}
+                    className={`px-1.5 py-0.5 rounded text-[11px] font-semibold transition-all ${
+                      (editor.getAttributes('image').size || 'medium') === 'medium'
+                        ? 'bg-indigo-600 text-white shadow-2xs'
+                        : 'text-indigo-700 hover:bg-indigo-100'
+                    }`}
+                    title="Medium (460px - Standard Textbook Figure)"
+                  >
+                    Medium
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => editor.chain().focus().updateAttributes('image', { size: 'large' }).run()}
+                    className={`px-1.5 py-0.5 rounded text-[11px] font-semibold transition-all ${
+                      editor.getAttributes('image').size === 'large'
+                        ? 'bg-indigo-600 text-white shadow-2xs'
+                        : 'text-indigo-700 hover:bg-indigo-100'
+                    }`}
+                    title="Large (680px - Wide curriculum flowchart/chart)"
+                  >
+                    Large
+                  </button>
+                </div>
+              )}
 
               <div className="h-4 w-px bg-slate-300 mx-1" />
 
