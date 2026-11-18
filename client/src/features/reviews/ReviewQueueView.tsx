@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { api, Contribution, Revision } from '../../services/api';
 import { StatusBadge } from '../../components/StatusBadge';
 import {
@@ -16,7 +16,8 @@ import {
   Bookmark,
   FileText,
   ShieldCheck,
-  Check
+  Check,
+  Loader2
 } from 'lucide-react';
 import katex from 'katex';
 
@@ -29,6 +30,15 @@ export const ReviewQueueView: React.FC = () => {
   const [comments, setComments] = useState('');
   const [actionLoading, setActionLoading] = useState(false);
   const [actionSuccess, setActionSuccess] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearAutoCloseTimer = () => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  };
 
   const loadQueue = async () => {
     setLoading(true);
@@ -44,26 +54,41 @@ export const ReviewQueueView: React.FC = () => {
 
   useEffect(() => {
     loadQueue();
+    return () => clearAutoCloseTimer();
   }, []);
 
   const handleOpenReview = (item: any) => {
+    clearAutoCloseTimer();
     setSelectedItem(item);
     setComments('');
     setActionSuccess(null);
+    setActionError(null);
+  };
+
+  const handleCloseReview = () => {
+    clearAutoCloseTimer();
+    setSelectedItem(null);
+    setActionSuccess(null);
+    setActionError(null);
   };
 
   const handleApprove = async () => {
     if (!selectedItem) return;
+    if (!window.confirm('Are you sure you want to approve this revision as official teaching guide content?')) {
+      return;
+    }
     setActionLoading(true);
+    setActionError(null);
     try {
       await api.approveContribution(selectedItem._id, comments || 'Approved for official teaching guide.');
       setActionSuccess('Contribution approved successfully!');
-      setTimeout(() => {
-        setSelectedItem(null);
+      clearAutoCloseTimer();
+      timerRef.current = setTimeout(() => {
+        handleCloseReview();
         loadQueue();
       }, 1000);
     } catch (err: any) {
-      alert(`Approval failed: ${err.message}`);
+      setActionError(err.message || 'Approval failed. Please try again.');
     } finally {
       setActionLoading(false);
     }
@@ -72,19 +97,24 @@ export const ReviewQueueView: React.FC = () => {
   const handleRequestChanges = async () => {
     if (!selectedItem) return;
     if (!comments.trim()) {
-      alert('Please enter comments explaining what changes are needed.');
+      setActionError('Please enter comments explaining what changes are needed.');
+      return;
+    }
+    if (!window.confirm('Are you sure you want to request changes from the author?')) {
       return;
     }
     setActionLoading(true);
+    setActionError(null);
     try {
-      await api.requestChanges(selectedItem._id, comments);
+      await api.requestChanges(selectedItem._id, comments.trim());
       setActionSuccess('Change request sent to volunteer!');
-      setTimeout(() => {
-        setSelectedItem(null);
+      clearAutoCloseTimer();
+      timerRef.current = setTimeout(() => {
+        handleCloseReview();
         loadQueue();
       }, 1000);
     } catch (err: any) {
-      alert(`Action failed: ${err.message}`);
+      setActionError(err.message || 'Action failed. Please try again.');
     } finally {
       setActionLoading(false);
     }
@@ -93,19 +123,24 @@ export const ReviewQueueView: React.FC = () => {
   const handleReject = async () => {
     if (!selectedItem) return;
     if (!comments.trim()) {
-      alert('Please provide a reason for rejection.');
+      setActionError('Please provide a reason for rejection in the comments.');
+      return;
+    }
+    if (!window.confirm('Are you sure you want to reject this contribution? This action will mark the submission as rejected.')) {
       return;
     }
     setActionLoading(true);
+    setActionError(null);
     try {
-      await api.rejectContribution(selectedItem._id, comments);
+      await api.rejectContribution(selectedItem._id, comments.trim());
       setActionSuccess('Contribution rejected.');
-      setTimeout(() => {
-        setSelectedItem(null);
+      clearAutoCloseTimer();
+      timerRef.current = setTimeout(() => {
+        handleCloseReview();
         loadQueue();
       }, 1000);
     } catch (err: any) {
-      alert(`Action failed: ${err.message}`);
+      setActionError(err.message || 'Action failed. Please try again.');
     } finally {
       setActionLoading(false);
     }
@@ -201,7 +236,7 @@ export const ReviewQueueView: React.FC = () => {
     return null;
   };
 
-  const currentRevision = selectedItem?.currentDraftRevision;
+  const currentRevision = selectedItem?.submittedRevision || selectedItem?.currentDraftRevision;
   const contentNodes = currentRevision?.contentJson?.content || [];
 
   return (
@@ -234,7 +269,15 @@ export const ReviewQueueView: React.FC = () => {
       </div>
 
       {/* Queue Table */}
-      {queue.length === 0 ? (
+      {loading ? (
+        <div className="bg-white rounded-3xl p-12 text-center border border-slate-200/90 max-w-lg mx-auto shadow-2xs space-y-3">
+          <div className="w-8 h-8 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" />
+          <h2 className="font-display font-bold text-base text-slate-900">Loading Review Queue...</h2>
+          <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
+            Fetching pending volunteer submissions from the server...
+          </p>
+        </div>
+      ) : queue.length === 0 ? (
         <div className="bg-white rounded-3xl p-12 text-center border border-slate-200/90 max-w-lg mx-auto shadow-2xs space-y-3">
           <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto border border-emerald-100">
             <CheckCircle2 className="w-6 h-6" />
@@ -320,7 +363,7 @@ export const ReviewQueueView: React.FC = () => {
                 </p>
               </div>
               <button
-                onClick={() => setSelectedItem(null)}
+                onClick={handleCloseReview}
                 className="w-8 h-8 rounded-full hover:bg-slate-200 text-slate-400 hover:text-slate-600 flex items-center justify-center text-base font-bold transition-all"
               >
                 ✕
@@ -331,8 +374,15 @@ export const ReviewQueueView: React.FC = () => {
             <div className="p-6 overflow-y-auto space-y-6 flex-1">
               {actionSuccess && (
                 <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>{actionSuccess}</span>
+                </div>
+              )}
+
+              {actionError && (
+                <div className="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs flex items-center gap-2">
+                  <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                  <span>{actionError}</span>
                 </div>
               )}
 
@@ -408,7 +458,7 @@ export const ReviewQueueView: React.FC = () => {
             {/* Modal Footer: Action Buttons */}
             <div className="p-5 border-t border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3">
               <button
-                onClick={() => setSelectedItem(null)}
+                onClick={handleCloseReview}
                 className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl"
               >
                 Close

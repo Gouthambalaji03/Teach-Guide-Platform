@@ -82,6 +82,10 @@ export const CurriculumManagerView: React.FC = () => {
 
   const handleCreateChapter = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!selectedSubjectId) {
+      setError('Please select a subject first before creating a chapter.');
+      return;
+    }
     if (!newChapterTitle || !newChapterSlug) return;
     setSaving(true);
     setError(null);

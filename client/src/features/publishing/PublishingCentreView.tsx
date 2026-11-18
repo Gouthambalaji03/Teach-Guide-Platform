@@ -36,8 +36,22 @@ export const PublishingCentreView: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [loadingPreview, setLoadingPreview] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [warnings, setWarnings] = useState<any[]>([]);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
+  const handleDownload = async (exp: ExportItem) => {
+    try {
+      setDownloadingId(exp._id);
+      const ext = exp.format === 'pdf' ? 'pdf' : 'docx';
+      const cleanTitle = (exp.editionTitle || 'export').replace(/[^a-zA-Z0-9_-]/g, '_');
+      await api.downloadExport(exp._id, `${cleanTitle}.${ext}`);
+    } catch (err: any) {
+      alert(`Download failed: ${err.message || 'Please try again'}`);
+    } finally {
+      setDownloadingId(null);
+    }
+  };
 
   const loadData = async () => {
     setLoading(true);
@@ -718,13 +732,14 @@ export const PublishingCentreView: React.FC = () => {
                     </div>
 
                     {exp.status === 'completed' && (
-                      <a
-                        href={`/api/v1/exports/${exp._id}/download`}
-                        download
-                        className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold shadow-xs transition-all flex items-center gap-1.5 shrink-0"
+                      <button
+                        onClick={() => handleDownload(exp)}
+                        disabled={downloadingId === exp._id}
+                        className="px-4 py-2 bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-xs transition-all flex items-center gap-1.5 shrink-0"
                       >
-                        <FileDown className="w-3.5 h-3.5" /> Download {exp.format.toUpperCase()}
-                      </a>
+                        <FileDown className="w-3.5 h-3.5" />
+                        {downloadingId === exp._id ? 'Downloading...' : `Download ${exp.format.toUpperCase()}`}
+                      </button>
                     )}
                   </div>
                 ))}

@@ -364,6 +364,29 @@ class ApiService {
     const query = params.toString() ? `?${params.toString()}` : '';
     return this.request<{ bookModel: any }>(`/exports/preview/canonical${query}`);
   }
+
+  async downloadExport(exportId: string, filename?: string) {
+    const headers: Record<string, string> = {};
+    if (this.token) {
+      headers['Authorization'] = `Bearer ${this.token}`;
+    }
+    const response = await fetch(`${API_BASE}/exports/${exportId}/download`, {
+      method: 'GET',
+      headers
+    });
+    if (!response.ok) {
+      throw new Error(`Download failed with status ${response.status}`);
+    }
+    const blob = await response.blob();
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename || `export-${exportId}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
+  }
 }
 
 

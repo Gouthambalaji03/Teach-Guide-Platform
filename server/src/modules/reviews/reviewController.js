@@ -16,7 +16,7 @@ export async function getReviewQueue(req, res, next) {
 
     const filter = {
       workflowStatus: {
-        $in: [WORKFLOW_STATUS.SUBMITTED, WORKFLOW_STATUS.IN_REVIEW, WORKFLOW_STATUS.CHANGES_REQUESTED]
+        $in: [WORKFLOW_STATUS.SUBMITTED, WORKFLOW_STATUS.IN_REVIEW]
       }
     };
 
@@ -24,22 +24,28 @@ export async function getReviewQueue(req, res, next) {
       .populate('authorId', 'name email role centreId')
       .populate('currentDraftRevision')
       .populate('currentApprovedRevision')
+      .populate({
+        path: 'sectionId',
+        populate: {
+          path: 'chapterId',
+          populate: {
+            path: 'subjectId',
+            select: 'name grade'
+          }
+        }
+      })
       .sort({ updatedAt: -1 });
 
-    const queueItems = await Promise.all(
-      contributions.map(async (c) => {
-        const section = await Section.findById(c.sectionId);
-        let chapter = null;
-        if (section) {
-          chapter = await Chapter.findById(section.chapterId).populate('subjectId', 'name grade');
-        }
-        return {
-          ...c.toObject(),
-          section,
-          chapter
-        };
-      })
-    );
+    const queueItems = contributions.map((c) => {
+      const cObj = c.toObject();
+      const section = cObj.sectionId;
+      const chapter = section?.chapterId || null;
+      return {
+        ...cObj,
+        section,
+        chapter
+      };
+    });
 
     res.status(200).json({ queue: queueItems });
   } catch (error) {
@@ -96,6 +102,24 @@ export async function approveContribution(req, res, next) {
       throw new AppError('NOT_FOUND', 'Contribution not found.', 404);
     }
 
+    // Idempotency: if already approved, return 200 with existing record
+    if (contribution.workflowStatus === WORKFLOW_STATUS.APPROVED) {
+      return res.status(200).json({
+        message: 'Contribution is already approved.',
+        contribution
+      });
+    }
+
+    // State Guard: Only submitted or in_review contributions can be approved
+    const APPROVABLE = [WORKFLOW_STATUS.SUBMITTED, WORKFLOW_STATUS.IN_REVIEW];
+    if (!APPROVABLE.includes(contribution.workflowStatus)) {
+      throw new AppError(
+        'INVALID_STATE',
+        `Cannot approve a contribution in "${contribution.workflowStatus}" state. Must be "submitted" or "in_review".`,
+        400
+      );
+    }
+
     // Identify the frozen revision to approve
     const revision = await Revision.findById(contribution.currentDraftRevision);
     if (!revision) {
@@ -106,13 +130,34 @@ export async function approveContribution(req, res, next) {
     revision.isImmutable = true;
     await revision.save();
 
-    // Attach approved revision
-    contribution.currentApprovedRevision = revision._id;
-    contribution.workflowStatus = WORKFLOW_STATUS.APPROVED;
-    await contribution.save();
+    // Atomic update to prevent race conditions / duplicate approval records
+    const updatedContribution = await Contribution.findOneAndUpdate(
+      {
+        _id: id,
+        workflowStatus: { $in: APPROVABLE }
+      },
+      {
+        $set: {
+          currentApprovedRevision: revision._id,
+          workflowStatus: WORKFLOW_STATUS.APPROVED
+        }
+      },
+      { new: true }
+    );
+
+    if (!updatedContribution) {
+      const current = await Contribution.findById(id);
+      if (current && current.workflowStatus === WORKFLOW_STATUS.APPROVED) {
+        return res.status(200).json({
+          message: 'Contribution is already approved.',
+          contribution: current
+        });
+      }
+      throw new AppError('INVALID_STATE', 'Contribution state changed during approval.', 400);
+    }
 
     const review = await Review.create({
-      contributionId: contribution._id,
+      contributionId: updatedContribution._id,
       revisionId: revision._id,
       reviewerId: req.user._id,
       decision: 'approved',
@@ -122,7 +167,7 @@ export async function approveContribution(req, res, next) {
     await logAuditEvent({
       action: 'CONTRIBUTION_APPROVED',
       entityType: 'Contribution',
-      entityId: contribution._id,
+      entityId: updatedContribution._id,
       performedBy: req.user._id,
       details: {
         revisionId: revision._id,
@@ -133,7 +178,7 @@ export async function approveContribution(req, res, next) {
 
     res.status(200).json({
       message: 'Revision approved successfully.',
-      contribution,
+      contribution: updatedContribution,
       approvedRevision: revision,
       review
     });
@@ -160,16 +205,38 @@ export async function requestChanges(req, res, next) {
       throw new AppError('NOT_FOUND', 'Contribution not found.', 404);
     }
 
+    // State Guard: Only submitted or in_review contributions can have changes requested
+    const REVIEWABLE = [WORKFLOW_STATUS.SUBMITTED, WORKFLOW_STATUS.IN_REVIEW];
+    if (!REVIEWABLE.includes(contribution.workflowStatus)) {
+      throw new AppError(
+        'INVALID_STATE',
+        `Cannot request changes on a contribution in "${contribution.workflowStatus}" state. Must be "submitted" or "in_review".`,
+        400
+      );
+    }
+
     const revision = await Revision.findById(contribution.currentDraftRevision);
     if (!revision) {
       throw new AppError('NO_REVISION', 'No revision found to review.', 400);
     }
 
-    contribution.workflowStatus = WORKFLOW_STATUS.CHANGES_REQUESTED;
-    await contribution.save();
+    const updatedContribution = await Contribution.findOneAndUpdate(
+      {
+        _id: id,
+        workflowStatus: { $in: REVIEWABLE }
+      },
+      {
+        $set: { workflowStatus: WORKFLOW_STATUS.CHANGES_REQUESTED }
+      },
+      { new: true }
+    );
+
+    if (!updatedContribution) {
+      throw new AppError('INVALID_STATE', 'Contribution state changed during review.', 400);
+    }
 
     const review = await Review.create({
-      contributionId: contribution._id,
+      contributionId: updatedContribution._id,
       revisionId: revision._id,
       reviewerId: req.user._id,
       decision: 'changes_requested',
@@ -179,7 +246,7 @@ export async function requestChanges(req, res, next) {
     await logAuditEvent({
       action: 'CHANGES_REQUESTED',
       entityType: 'Contribution',
-      entityId: contribution._id,
+      entityId: updatedContribution._id,
       performedBy: req.user._id,
       details: {
         revisionId: revision._id,
@@ -189,7 +256,7 @@ export async function requestChanges(req, res, next) {
 
     res.status(200).json({
       message: 'Changes requested. Author can revise draft.',
-      contribution,
+      contribution: updatedContribution,
       review
     });
   } catch (error) {
@@ -215,13 +282,35 @@ export async function rejectContribution(req, res, next) {
       throw new AppError('NOT_FOUND', 'Contribution not found.', 404);
     }
 
+    // State Guard: Only submitted or in_review contributions can be rejected
+    const REJECTABLE = [WORKFLOW_STATUS.SUBMITTED, WORKFLOW_STATUS.IN_REVIEW];
+    if (!REJECTABLE.includes(contribution.workflowStatus)) {
+      throw new AppError(
+        'INVALID_STATE',
+        `Cannot reject a contribution in "${contribution.workflowStatus}" state. Must be "submitted" or "in_review".`,
+        400
+      );
+    }
+
     const revision = await Revision.findById(contribution.currentDraftRevision);
 
-    contribution.workflowStatus = WORKFLOW_STATUS.REJECTED;
-    await contribution.save();
+    const updatedContribution = await Contribution.findOneAndUpdate(
+      {
+        _id: id,
+        workflowStatus: { $in: REJECTABLE }
+      },
+      {
+        $set: { workflowStatus: WORKFLOW_STATUS.REJECTED }
+      },
+      { new: true }
+    );
+
+    if (!updatedContribution) {
+      throw new AppError('INVALID_STATE', 'Contribution state changed during review.', 400);
+    }
 
     const review = await Review.create({
-      contributionId: contribution._id,
+      contributionId: updatedContribution._id,
       revisionId: revision?._id || contribution.currentDraftRevision,
       reviewerId: req.user._id,
       decision: 'rejected',
@@ -231,14 +320,14 @@ export async function rejectContribution(req, res, next) {
     await logAuditEvent({
       action: 'CONTRIBUTION_REJECTED',
       entityType: 'Contribution',
-      entityId: contribution._id,
+      entityId: updatedContribution._id,
       performedBy: req.user._id,
       details: { comments: comments.trim() }
     });
 
     res.status(200).json({
       message: 'Contribution submission rejected.',
-      contribution,
+      contribution: updatedContribution,
       review
     });
   } catch (error) {

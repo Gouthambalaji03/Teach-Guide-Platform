@@ -9,10 +9,21 @@ export async function getUsers(req, res, next) {
     if (req.query.role) filter.role = req.query.role;
     if (req.query.accountStatus) filter.accountStatus = req.query.accountStatus;
 
-    const users = await User.find(filter)
+    const page = parseInt(req.query.page, 10);
+    const limit = parseInt(req.query.limit, 10);
+
+    let query = User.find(filter)
       .select('-passwordHash')
       .sort({ createdAt: -1 });
 
+    if (page && limit) {
+      const skip = (page - 1) * limit;
+      const total = await User.countDocuments(filter);
+      const users = await query.skip(skip).limit(limit);
+      return res.status(200).json({ users, total, page, limit });
+    }
+
+    const users = await query;
     res.status(200).json({ users });
   } catch (error) {
     next(error);
@@ -34,8 +45,9 @@ export async function getUserById(req, res, next) {
 export async function updateUserStatus(req, res, next) {
   try {
     const { status } = req.body;
-    if (!status || !Object.values(ACCOUNT_STATUS).includes(status)) {
-      throw new AppError('VALIDATION_ERROR', `Valid accountStatus is required (${Object.values(ACCOUNT_STATUS).join(', ')}).`, 400);
+    const ADMIN_SETTABLE_STATUSES = [ACCOUNT_STATUS.ACTIVE, ACCOUNT_STATUS.SUSPENDED];
+    if (!status || !ADMIN_SETTABLE_STATUSES.includes(status)) {
+      throw new AppError('VALIDATION_ERROR', `Valid accountStatus is required (${ADMIN_SETTABLE_STATUSES.join(', ')}).`, 400);
     }
 
     const user = await User.findById(req.params.id);

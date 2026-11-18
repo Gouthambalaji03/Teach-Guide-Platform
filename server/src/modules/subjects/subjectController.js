@@ -97,8 +97,10 @@ export async function seedPilot(req, res, next) {
       details: { name: subject.name, grade: subject.grade }
     });
 
-    const chaptersCount = await Chapter.countDocuments({ subjectId: subject._id });
-    const sectionsCount = await Section.countDocuments();
+    const chapters = await Chapter.find({ subjectId: subject._id }).select('_id');
+    const chapterIds = chapters.map(ch => ch._id);
+    const chaptersCount = chapters.length;
+    const sectionsCount = await Section.countDocuments({ chapterId: { $in: chapterIds } });
 
     res.status(200).json({
       message: 'Grade 10 Mathematics pilot curriculum seeded successfully.',

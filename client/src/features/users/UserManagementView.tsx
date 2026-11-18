@@ -41,6 +41,10 @@ export const UserManagementView: React.FC = () => {
 
   const handleToggleStatus = async (targetUser: User) => {
     const nextStatus = targetUser.accountStatus === 'active' ? 'suspended' : 'active';
+    const actionWord = nextStatus === 'suspended' ? 'suspend' : 'activate';
+    if (!window.confirm(`Are you sure you want to ${actionWord} the account for ${targetUser.name}?`)) {
+      return;
+    }
     setActionLoadingId(targetUser._id);
     setNotice(null);
     try {
@@ -58,6 +62,9 @@ export const UserManagementView: React.FC = () => {
 
   const handleToggleRole = async (targetUser: User) => {
     const nextRole = targetUser.role === 'admin' ? 'volunteer' : 'admin';
+    if (!window.confirm(`Are you sure you want to change ${targetUser.name}'s role to ${nextRole.toUpperCase()}?`)) {
+      return;
+    }
     setActionLoadingId(targetUser._id);
     setNotice(null);
     try {
