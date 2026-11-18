@@ -103,6 +103,18 @@ class ApiService {
 
   constructor() {
     this.token = localStorage.getItem('teach_guide_token');
+    this.syncCookie(this.token);
+  }
+
+  private syncCookie(token: string | null) {
+    if (typeof document === 'undefined') return;
+    if (token) {
+      document.cookie = `teach_guide_token=${token}; path=/; max-age=604800; SameSite=Lax`;
+      document.cookie = `token=${token}; path=/; max-age=604800; SameSite=Lax`;
+    } else {
+      document.cookie = 'teach_guide_token=; path=/; max-age=0; SameSite=Lax';
+      document.cookie = 'token=; path=/; max-age=0; SameSite=Lax';
+    }
   }
 
   setToken(token: string | null) {
@@ -112,6 +124,7 @@ class ApiService {
     } else {
       localStorage.removeItem('teach_guide_token');
     }
+    this.syncCookie(token);
   }
 
   getToken() {

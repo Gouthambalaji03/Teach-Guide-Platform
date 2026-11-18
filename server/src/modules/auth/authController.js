@@ -79,6 +79,13 @@ export async function register(req, res, next) {
 
     const token = generateToken(user);
 
+    res.cookie('teach_guide_token', token, {
+      path: '/',
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      sameSite: 'lax',
+      httpOnly: false
+    });
+
     res.status(201).json({
       message: 'Account registered successfully.',
       user: user.toJSON(),
@@ -121,6 +128,13 @@ export async function login(req, res, next) {
       entityId: user._id,
       performedBy: user._id,
       details: { email: user.email }
+    });
+
+    res.cookie('teach_guide_token', token, {
+      path: '/',
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      sameSite: 'lax',
+      httpOnly: false
     });
 
     res.status(200).json({

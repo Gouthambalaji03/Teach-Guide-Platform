@@ -195,11 +195,17 @@ export const SectionEditorView: React.FC<SectionEditorViewProps> = ({ sectionId,
     try {
       setSaveStatus('saving');
       const res = await api.uploadMedia(formData);
-      editor.chain().focus().setImage({ src: res.media.url, alt: res.media.altText }).run();
+      const imageUrl = res.media.url;
+      const imageAlt = res.media.altText || res.media.originalFilename || file.name;
+      editor.chain().focus().setImage({ src: imageUrl, alt: imageAlt }).run();
       setSaveStatus('saved');
     } catch (err: any) {
       alert(`Image upload failed: ${err.message}`);
       setSaveStatus('error');
+    } finally {
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
     }
   };
 

@@ -121,4 +121,67 @@ describe('Admin Audit Fixes — Unit Verification Suite', () => {
       expect(ADMIN_SETTABLE_STATUSES.includes('unknown_status')).toBe(false);
     });
   });
+
+  describe('Media & Image Authentication Support', () => {
+    it('authenticates image requests with cookie header (teach_guide_token)', async () => {
+      const { authenticate } = await import('../src/middleware/auth.js');
+      const { User } = await import('../src/modules/users/userModel.js');
+      const jwt = (await import('jsonwebtoken')).default;
+      const { config } = await import('../src/config/env.js');
+
+      const fakeUser = {
+        _id: '507f1f77bcf86cd799439099',
+        role: ROLES.VOLUNTEER,
+        accountStatus: ACCOUNT_STATUS.ACTIVE
+      };
+
+      const token = jwt.sign({ userId: fakeUser._id }, config.jwtSecret);
+      vi.spyOn(User, 'findById').mockResolvedValue(fakeUser);
+
+      const req = {
+        header: vi.fn().mockReturnValue(null),
+        headers: { cookie: `teach_guide_token=${token}` }
+      };
+      const res = {};
+      const next = vi.fn();
+
+      await authenticate(req, res, next);
+
+      expect(next).toHaveBeenCalledWith();
+      expect(req.user).toEqual(fakeUser);
+
+      vi.restoreAllMocks();
+    });
+
+    it('authenticates image requests with query parameter token', async () => {
+      const { authenticate } = await import('../src/middleware/auth.js');
+      const { User } = await import('../src/modules/users/userModel.js');
+      const jwt = (await import('jsonwebtoken')).default;
+      const { config } = await import('../src/config/env.js');
+
+      const fakeUser = {
+        _id: '507f1f77bcf86cd799439099',
+        role: ROLES.VOLUNTEER,
+        accountStatus: ACCOUNT_STATUS.ACTIVE
+      };
+
+      const token = jwt.sign({ userId: fakeUser._id }, config.jwtSecret);
+      vi.spyOn(User, 'findById').mockResolvedValue(fakeUser);
+
+      const req = {
+        header: vi.fn().mockReturnValue(null),
+        headers: {},
+        query: { token }
+      };
+      const res = {};
+      const next = vi.fn();
+
+      await authenticate(req, res, next);
+
+      expect(next).toHaveBeenCalledWith();
+      expect(req.user).toEqual(fakeUser);
+
+      vi.restoreAllMocks();
+    });
+  });
 });

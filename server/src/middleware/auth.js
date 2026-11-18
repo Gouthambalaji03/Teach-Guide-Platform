@@ -4,6 +4,12 @@ import { User } from '../modules/users/userModel.js';
 import { AppError } from './errorHandler.js';
 import { ACCOUNT_STATUS, ROLES } from '../../../shared/constants/roles.js';
 
+function extractTokenFromCookie(cookieHeader) {
+  if (!cookieHeader) return null;
+  const match = cookieHeader.match(/(?:^|;\s*)(?:teach_guide_token|token)=([^;]+)/);
+  return match ? decodeURIComponent(match[1].trim()) : null;
+}
+
 export async function authenticate(req, res, next) {
   try {
     let token = null;
@@ -11,8 +17,12 @@ export async function authenticate(req, res, next) {
     const authHeader = req.header('Authorization');
     if (authHeader && authHeader.startsWith('Bearer ')) {
       token = authHeader.substring(7).trim();
-    } else if (req.cookies && req.cookies.token) {
-      token = req.cookies.token;
+    } else if (req.cookies && (req.cookies.teach_guide_token || req.cookies.token)) {
+      token = req.cookies.teach_guide_token || req.cookies.token;
+    } else if (req.headers && req.headers.cookie) {
+      token = extractTokenFromCookie(req.headers.cookie);
+    } else if (req.query && req.query.token) {
+      token = String(req.query.token).trim();
     }
 
     if (!token) {
