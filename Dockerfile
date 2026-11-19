@@ -9,7 +9,7 @@ WORKDIR /app/client
 COPY client/package*.json client/tsconfig*.json ./
 
 # Install client dependencies
-RUN npm ci
+RUN npm install
 
 # Copy client source code
 COPY client/ ./
@@ -75,7 +75,7 @@ COPY shared/ ./shared/
 
 # Install server production dependencies
 WORKDIR /app/server
-RUN npm ci --only=production
+RUN npm install --omit=dev
 
 # Install only Chromium browser for Playwright PDF export
 RUN npx playwright install chromium

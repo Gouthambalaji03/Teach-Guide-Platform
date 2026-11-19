@@ -24,6 +24,15 @@
   scrollbar-color: #cbd5e1 transparent;
 }
 
+/* Hide scrollbar for clean touch-scrollable mobile toolbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

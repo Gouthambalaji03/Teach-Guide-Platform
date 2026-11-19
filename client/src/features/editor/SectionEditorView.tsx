@@ -307,7 +307,7 @@ export const SectionEditorView: React.FC<SectionEditorViewProps> = ({ sectionId,
         </div>
 
         {/* Save & Action Buttons */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 justify-start sm:justify-end">
           {/* Autosave Status Indicator */}
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border bg-slate-50 border-slate-200">
             {saveStatus === 'saving' && (
@@ -416,7 +416,7 @@ export const SectionEditorView: React.FC<SectionEditorViewProps> = ({ sectionId,
         <div className="bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-sm overflow-hidden">
           {/* TipTap Toolbar */}
           {editor && canEdit && !isLocked && (
-            <div className="flex flex-wrap items-center gap-1 p-2 border-b border-slate-200 bg-slate-50/70">
+            <div className="flex items-center gap-1 p-2 border-b border-slate-200 bg-slate-50/70 overflow-x-auto no-scrollbar sm:flex-wrap">
               <button
                 onClick={() => editor.chain().focus().toggleBold().run()}
                 className={`p-1.5 rounded-lg text-sm transition-all ${
