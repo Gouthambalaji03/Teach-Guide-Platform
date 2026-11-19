@@ -51,19 +51,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onSelectTab, pending
           
           {/* Brand - Responsive scaling */}
           <div
-            className="flex items-center gap-2 sm:gap-3 cursor-pointer shrink group select-none py-1 min-w-0"
+            className="flex items-center gap-2 sm:gap-3 cursor-pointer shrink-0 group select-none py-1"
             onClick={() => handleTabClick('dashboard')}
             title="Teach Guide - Grade 10 Mathematics"
           >
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-brand-500 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-brand-500/25 group-hover:scale-105 transition-transform shrink-0">
               <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div className="min-w-0">
+            <div>
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <span className="font-display font-bold text-base sm:text-lg text-slate-900 tracking-tight whitespace-nowrap">
                   Teach Guide
                 </span>
-                <span className="bg-brand-50 text-brand-700 text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded-full font-semibold border border-brand-200/80 shadow-2xs whitespace-nowrap">
+                <span className="hidden sm:inline-flex bg-brand-50 text-brand-700 text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded-full font-semibold border border-brand-200/80 shadow-2xs whitespace-nowrap">
                   Grade 10 Math
                 </span>
               </div>
@@ -248,6 +248,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onSelectTab, pending
                   <UserCheck className="w-3 h-3 text-emerald-600" /> Volunteer
                 </span>
               )}
+            </div>
+
+            {/* Current Curriculum Badge */}
+            <div className="px-3 py-1.5 flex items-center justify-between text-[11px] text-slate-500 font-medium bg-slate-100/70 rounded-lg mb-2">
+              <span>Curriculum Standard:</span>
+              <span className="font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md border border-brand-200">
+                Grade 10 Math
+              </span>
             </div>
             <button
               onClick={() => handleTabClick('dashboard')}
