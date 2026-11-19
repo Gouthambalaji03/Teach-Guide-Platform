@@ -105,14 +105,14 @@ export const AuthModal: React.FC = () => {
 
       <div className="max-w-md w-full bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden relative z-10">
         {/* Header */}
-        <div className="p-8 pb-6 text-center border-b border-slate-100 bg-slate-50/50">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white mx-auto shadow-lg shadow-brand-500/30 mb-4">
-            <BookOpen className="w-7 h-7" />
+        <div className="p-5 sm:p-8 pb-5 sm:pb-6 text-center border-b border-slate-100 bg-slate-50/50">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white mx-auto shadow-lg shadow-brand-500/30 mb-3 sm:mb-4">
+            <BookOpen className="w-6 h-6 sm:w-7 sm:h-7" />
           </div>
-          <h1 className="font-display font-bold text-2xl text-slate-900 tracking-tight">Teach Guide Platform</h1>
-          <p className="text-sm text-slate-500 mt-1">Grade 10 Mathematics Teaching Workspace</p>
+          <h1 className="font-display font-bold text-xl sm:text-2xl text-slate-900 tracking-tight">Teach Guide Platform</h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">Grade 10 Mathematics Teaching Workspace</p>
 
-          <div className="flex bg-slate-200/80 p-1 rounded-xl mt-6">
+          <div className="flex bg-slate-200/80 p-1 rounded-xl mt-5 sm:mt-6">
             <button
               type="button"
               onClick={() => { setMode('login'); setError(null); }}
@@ -135,7 +135,7 @@ export const AuthModal: React.FC = () => {
         </div>
 
         {/* 1-Click Instant Login Banner */}
-        <div className="px-8 pt-4 pb-0">
+        <div className="px-5 sm:px-8 pt-4 pb-0">
           <div className="p-3 bg-indigo-50/60 border border-indigo-100 rounded-xl flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-xs font-semibold text-indigo-900">
               <Zap className="w-3.5 h-3.5 text-indigo-600 fill-indigo-600" />
@@ -163,7 +163,7 @@ export const AuthModal: React.FC = () => {
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-8 pt-4 space-y-4">
+        <form onSubmit={handleSubmit} className="p-5 sm:p-8 pt-4 space-y-4">
           {error && (
             <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-3 text-rose-700 text-xs">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />

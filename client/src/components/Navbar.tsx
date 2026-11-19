@@ -45,29 +45,29 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onSelectTab, pending
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs transition-all w-full">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-14 sm:h-16 gap-1.5 sm:gap-4">
           
-          {/* Brand - shrink-0 ensures title and badges never wrap or get cut off */}
+          {/* Brand - Responsive scaling */}
           <div
-            className="flex items-center gap-3 cursor-pointer shrink-0 group select-none py-1"
+            className="flex items-center gap-2 sm:gap-3 cursor-pointer shrink group select-none py-1 min-w-0"
             onClick={() => handleTabClick('dashboard')}
             title="Teach Guide - Grade 10 Mathematics"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-brand-500 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-brand-500/25 group-hover:scale-105 transition-transform shrink-0">
-              <BookOpen className="w-5 h-5" />
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-brand-500 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-brand-500/25 group-hover:scale-105 transition-transform shrink-0">
+              <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div className="shrink-0">
-              <div className="flex items-center gap-2">
-                <span className="font-display font-bold text-lg text-slate-900 tracking-tight whitespace-nowrap">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="font-display font-bold text-base sm:text-lg text-slate-900 tracking-tight whitespace-nowrap">
                   Teach Guide
                 </span>
-                <span className="bg-brand-50 text-brand-700 text-[11px] px-2 py-0.5 rounded-full font-semibold border border-brand-200/80 shadow-2xs whitespace-nowrap">
+                <span className="bg-brand-50 text-brand-700 text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded-full font-semibold border border-brand-200/80 shadow-2xs whitespace-nowrap">
                   Grade 10 Math
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 font-medium tracking-tight whitespace-nowrap">
+              <p className="hidden sm:block text-[11px] text-slate-500 font-medium tracking-tight whitespace-nowrap">
                 Common Collaboration Platform
               </p>
             </div>
@@ -174,10 +174,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onSelectTab, pending
           </nav>
 
           {/* User Profile & Actions */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {/* User Pill */}
-            <div className="flex items-center gap-2.5 pl-2 py-1 pr-3 rounded-full bg-slate-50 border border-slate-200/70 shadow-2xs">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center shadow-xs shrink-0">
+            <div className="flex items-center sm:gap-2.5 p-0.5 sm:pl-2 sm:py-1 sm:pr-3 rounded-full sm:bg-slate-50 sm:border sm:border-slate-200/70 shadow-2xs">
+              <div
+                className="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center shadow-xs shrink-0 cursor-default"
+                title={`${user?.name} (${user?.role})`}
+              >
                 {getInitials(user?.name)}
               </div>
               <div className="text-left hidden sm:block">
@@ -206,7 +209,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onSelectTab, pending
               onClick={logout}
               title="Sign Out"
               aria-label="Sign out"
-              className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all border border-transparent hover:border-rose-100"
+              className="p-1.5 sm:p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all border border-transparent hover:border-rose-100"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -214,7 +217,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onSelectTab, pending
             {/* Mobile Menu Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl lg:hidden transition-all border border-slate-200"
+              className="p-1.5 sm:p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl lg:hidden transition-all border border-slate-200"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -224,7 +227,28 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onSelectTab, pending
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden py-3 px-2 border-t border-slate-100 bg-white/95 animate-fadeIn space-y-1">
+          <div className="lg:hidden py-3 px-2 border-t border-slate-100 bg-white/95 backdrop-blur-md animate-fadeIn space-y-1">
+            {/* User Info inside Mobile Drawer */}
+            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center shadow-xs">
+                  {getInitials(user?.name)}
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-slate-900">{user?.name}</div>
+                  <div className="text-[10px] text-slate-500 font-medium">{user?.centreId || 'Central Office'}</div>
+                </div>
+              </div>
+              {isAdmin ? (
+                <span className="inline-flex items-center gap-0.5 bg-indigo-50 text-indigo-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-indigo-200">
+                  <ShieldCheck className="w-3 h-3 text-indigo-600" /> Admin
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-200">
+                  <UserCheck className="w-3 h-3 text-emerald-600" /> Volunteer
+                </span>
+              )}
+            </div>
             <button
               onClick={() => handleTabClick('dashboard')}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${

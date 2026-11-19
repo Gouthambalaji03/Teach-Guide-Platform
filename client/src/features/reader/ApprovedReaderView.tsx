@@ -161,29 +161,29 @@ export const ApprovedReaderView: React.FC<ApprovedReaderViewProps> = ({ sectionI
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-16">
       {/* Top Header Card */}
-      <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <button
             onClick={onBack}
-            className="p-2 hover:bg-slate-100 rounded-xl text-slate-500 transition-all"
+            className="p-1.5 sm:p-2 hover:bg-slate-100 rounded-xl text-slate-500 transition-all shrink-0"
             title="Back to Guide Library"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <div>
-            <div className="flex items-center gap-2">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
               <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
                 <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Official Published Guidebook
               </span>
-              <span className="text-slate-300 text-xs">•</span>
+              <span className="text-slate-300 text-xs hidden sm:inline">•</span>
               <span className="text-[11px] font-semibold text-slate-500">SCERT Curriculum Framework</span>
             </div>
-            <h1 className="font-display font-bold text-xl text-slate-900 mt-1">{section.title}</h1>
+            <h1 className="font-display font-bold text-lg sm:text-xl text-slate-900 mt-1 truncate">{section.title}</h1>
           </div>
         </div>
 
         {/* Actions: Verified Stamp & Common Collaboration Edit Trigger */}
-        <div className="flex items-center gap-2.5 shrink-0 self-start sm:self-auto">
+        <div className="flex items-center gap-2.5 shrink-0 self-start sm:self-auto w-full sm:w-auto justify-between sm:justify-start pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
           <div className="flex items-center gap-2.5 text-xs text-slate-500 bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl">
             <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
             <div>

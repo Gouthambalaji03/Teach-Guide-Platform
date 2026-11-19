@@ -144,13 +144,13 @@ export const PublishingCentreView: React.FC = () => {
               <Printer className="w-3.5 h-3.5 text-indigo-600" />
               Publishing Centre & Editorial Engine
             </span>
-            <span className="text-slate-300 text-xs">•</span>
+            <span className="text-slate-300 text-xs hidden sm:inline">•</span>
             <span className="text-xs font-semibold text-slate-500">
               Official Textbook Publication Standard (SCERT)
             </span>
           </div>
 
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
             Official Guidebook Publishing
           </h1>
 
@@ -159,11 +159,11 @@ export const PublishingCentreView: React.FC = () => {
           </p>
         </div>
 
-        {/* Action Tabs */}
-        <div className="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold shrink-0 border border-slate-200 self-start sm:self-center">
+        {/* Action Tabs - Mobile scrollable */}
+        <div className="w-full sm:w-auto overflow-x-auto no-scrollbar flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold shrink-0 border border-slate-200">
           <button
             onClick={() => setActiveTab('preview')}
-            className={`px-3.5 py-2 rounded-lg transition-all flex items-center gap-1.5 ${
+            className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-2 rounded-lg transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
               activeTab === 'preview'
                 ? 'bg-white text-indigo-700 shadow-2xs font-bold'
                 : 'text-slate-600 hover:text-slate-900'
@@ -175,7 +175,7 @@ export const PublishingCentreView: React.FC = () => {
           
           <button
             onClick={() => setActiveTab('compile')}
-            className={`px-3.5 py-2 rounded-lg transition-all flex items-center gap-1.5 ${
+            className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-2 rounded-lg transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
               activeTab === 'compile'
                 ? 'bg-white text-indigo-700 shadow-2xs font-bold'
                 : 'text-slate-600 hover:text-slate-900'
@@ -187,7 +187,7 @@ export const PublishingCentreView: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('history')}
-            className={`px-3.5 py-2 rounded-lg transition-all flex items-center gap-1.5 ${
+            className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-2 rounded-lg transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
               activeTab === 'history'
                 ? 'bg-white text-indigo-700 shadow-2xs font-bold'
                 : 'text-slate-600 hover:text-slate-900'
@@ -206,14 +206,14 @@ export const PublishingCentreView: React.FC = () => {
         <div className="space-y-6">
           
           {/* Preview Navigation & Quick Actions Bar */}
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 mr-2">
+          <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+            <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 mr-1 sm:mr-2">
                 Chapter Inspector:
               </span>
               <button
                 onClick={() => setPreviewChapter('ch1')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   previewChapter === 'ch1'
                     ? 'bg-sky-600 text-white shadow-xs'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -223,7 +223,7 @@ export const PublishingCentreView: React.FC = () => {
               </button>
               <button
                 onClick={() => setPreviewChapter('ch2')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   previewChapter === 'ch2'
                     ? 'bg-sky-600 text-white shadow-xs'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -233,7 +233,7 @@ export const PublishingCentreView: React.FC = () => {
               </button>
               <button
                 onClick={() => setPreviewChapter('ch3')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   previewChapter === 'ch3'
                     ? 'bg-sky-600 text-white shadow-xs'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -243,7 +243,7 @@ export const PublishingCentreView: React.FC = () => {
               </button>
               <button
                 onClick={() => setPreviewChapter('framework')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   previewChapter === 'framework'
                     ? 'bg-sky-600 text-white shadow-xs'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -253,13 +253,13 @@ export const PublishingCentreView: React.FC = () => {
               </button>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
+            <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
               <button
                 onClick={() => {
                   setFormat('pdf');
                   setActiveTab('compile');
                 }}
-                className="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl transition-all flex items-center gap-1.5 shadow-2xs"
+                className="w-full sm:w-auto justify-center px-3.5 py-2 sm:py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl transition-all flex items-center gap-1.5 shadow-2xs"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Export PDF</span>
@@ -269,7 +269,7 @@ export const PublishingCentreView: React.FC = () => {
                   setFormat('docx');
                   setActiveTab('compile');
                 }}
-                className="px-3.5 py-1.5 bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold rounded-xl transition-all flex items-center gap-1.5 shadow-2xs"
+                className="w-full sm:w-auto justify-center px-3.5 py-2 sm:py-1.5 bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold rounded-xl transition-all flex items-center gap-1.5 shadow-2xs"
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span>Export DOCX</span>
@@ -281,23 +281,23 @@ export const PublishingCentreView: React.FC = () => {
           <div className="max-w-4xl mx-auto bg-white rounded-3xl border-2 border-slate-300 shadow-xl overflow-hidden print:border-none print:shadow-none">
             
             {/* Textbook Top Running Header */}
-            <div className="bg-sky-900 text-sky-100 px-6 py-2.5 text-[11px] font-semibold flex items-center justify-between tracking-wide border-b border-sky-800">
-              <div className="flex items-center gap-2">
-                <Bookmark className="w-3.5 h-3.5 text-sky-300" />
-                <span>DEPARTMENT OF SCHOOL EDUCATION • OFFICIAL TEACHING GUIDE</span>
+            <div className="bg-sky-900 text-sky-100 px-3 sm:px-6 py-2.5 text-[10px] sm:text-[11px] font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 tracking-wide border-b border-sky-800">
+              <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                <Bookmark className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+                <span className="truncate">DEPARTMENT OF SCHOOL EDUCATION • OFFICIAL TEACHING GUIDE</span>
               </div>
-              <span className="text-sky-300 font-bold">SCERT CURRICULUM FRAMEWORK</span>
+              <span className="text-sky-300 font-bold shrink-0">SCERT CURRICULUM FRAMEWORK</span>
             </div>
 
             {/* Simulated Textbook Page Body */}
-            <div className="p-8 sm:p-12 space-y-8 font-sans text-slate-800 leading-relaxed">
+            <div className="p-4 sm:p-8 md:p-12 space-y-6 sm:space-y-8 font-sans text-slate-800 leading-relaxed overflow-x-hidden">
               
               {/* Official Textbook Chapter Banner */}
-              <div className="bg-gradient-to-r from-sky-700 via-sky-600 to-cyan-600 text-white rounded-2xl p-6 sm:p-7 shadow-md flex items-center gap-5 relative overflow-hidden">
-                <div className="w-16 h-16 rounded-full bg-white text-sky-800 flex items-center justify-center font-display font-black text-3xl shadow-lg shrink-0 border-4 border-sky-100">
+              <div className="bg-gradient-to-r from-sky-700 via-sky-600 to-cyan-600 text-white rounded-2xl p-4 sm:p-7 shadow-md flex items-center gap-3.5 sm:gap-5 relative overflow-hidden">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white text-sky-800 flex items-center justify-center font-display font-black text-2xl sm:text-3xl shadow-lg shrink-0 border-2 sm:border-4 border-sky-100">
                   {previewChapter === 'ch2' ? '2' : previewChapter === 'ch3' ? '3' : '1'}
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-[11px] font-bold tracking-widest uppercase text-sky-200">
                     STANDARD 10 • MATHEMATICS (பத்தாம் வகுப்பு - கணிதம்)
                   </div>
@@ -659,11 +659,11 @@ export const PublishingCentreView: React.FC = () => {
               />
             </div>
 
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <button
                 type="submit"
                 disabled={exporting}
-                className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-50 active:scale-95"
+                className="w-full sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-50 active:scale-95"
               >
                 {exporting ? (
                   <>
@@ -680,7 +680,7 @@ export const PublishingCentreView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('preview')}
-                className="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition-all flex items-center gap-1.5 border border-slate-200"
+                className="w-full sm:w-auto px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition-all flex items-center justify-center gap-1.5 border border-slate-200"
               >
                 <Eye className="w-4 h-4 text-slate-600" />
                 <span>Open Live Book Preview</span>

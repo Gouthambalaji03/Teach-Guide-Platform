@@ -181,7 +181,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigateToSectio
       {/* =========================================================================
           SLEEK KPI TILES (De-cluttered, purposeful metrics)
          ========================================================================= */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         
         {/* Metric 1: Pending Verification (Admin) vs My Active Drafts (Volunteer) */}
         {isAdmin ? (
@@ -189,24 +189,24 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigateToSectio
             onClick={() => onNavigateTab('reviews')}
             role="button"
             tabIndex={0}
-            className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-amber-300 hover:-translate-y-0.5 transition-all cursor-pointer group select-none"
+            className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-amber-300 hover:-translate-y-0.5 transition-all cursor-pointer group select-none"
           >
             <div className="flex items-center justify-between text-slate-500 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-amber-600 transition-colors">
-                Pending Verification
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-amber-600 transition-colors truncate">
+                Pending Review
               </span>
-              <div className="w-8 h-8 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-amber-600 group-hover:scale-110 transition-transform relative">
-                <Clock className="w-4 h-4" />
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-amber-600 group-hover:scale-110 transition-transform relative shrink-0">
+                <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 {reviewQueue.length > 0 && (
                   <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-amber-500 rounded-full animate-ping" />
                 )}
               </div>
             </div>
-            <div className="font-display text-3xl font-bold text-amber-700 tracking-tight">
+            <div className="font-display text-2xl sm:text-3xl font-bold text-amber-700 tracking-tight">
               {reviewQueue.length}
             </div>
-            <p className="text-xs text-slate-400 mt-1 font-medium">
-              {reviewQueue.length > 0 ? `${reviewQueue.length} submission awaiting review` : 'Review queue clear'}
+            <p className="text-[11px] sm:text-xs text-slate-400 mt-1 font-medium truncate">
+              {reviewQueue.length > 0 ? `${reviewQueue.length} awaiting review` : 'Queue clear'}
             </p>
           </div>
         ) : (
@@ -214,21 +214,21 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigateToSectio
             onClick={() => onNavigateTab('contributions')}
             role="button"
             tabIndex={0}
-            className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-brand-300 hover:-translate-y-0.5 transition-all cursor-pointer group select-none"
+            className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-brand-300 hover:-translate-y-0.5 transition-all cursor-pointer group select-none"
           >
             <div className="flex items-center justify-between text-slate-500 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-brand-600 transition-colors">
-                My Active Drafts
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-brand-600 transition-colors truncate">
+                My Drafts
               </span>
-              <div className="w-8 h-8 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600 group-hover:scale-110 transition-transform">
-                <FileEdit className="w-4 h-4" />
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600 group-hover:scale-110 transition-transform shrink-0">
+                <FileEdit className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
             </div>
-            <div className="font-display text-3xl font-bold text-brand-700 tracking-tight">
+            <div className="font-display text-2xl sm:text-3xl font-bold text-brand-700 tracking-tight">
               {myContributions.length}
             </div>
-            <p className="text-xs text-slate-400 mt-1 font-medium">
-              Sections actively collaborating on
+            <p className="text-[11px] sm:text-xs text-slate-400 mt-1 font-medium truncate">
+              Active contributions
             </p>
           </div>
         )}
@@ -238,26 +238,26 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigateToSectio
           onClick={() => onNavigateTab('library')}
           role="button"
           tabIndex={0}
-          className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-300 hover:-translate-y-0.5 transition-all cursor-pointer group select-none"
+          className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-300 hover:-translate-y-0.5 transition-all cursor-pointer group select-none"
         >
           <div className="flex items-center justify-between text-slate-500 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-emerald-600 transition-colors">
-              Approved Content
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-emerald-600 transition-colors truncate">
+              Approved
             </span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform">
-              <CheckCircle2 className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform shrink-0">
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <div className="flex items-baseline gap-2">
-            <span className="font-display text-3xl font-bold text-emerald-700 tracking-tight">
+          <div className="flex items-baseline gap-1.5 sm:gap-2">
+            <span className="font-display text-2xl sm:text-3xl font-bold text-emerald-700 tracking-tight">
               {approvedSections}
             </span>
-            <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/80">
-              {overallPercent}% ready
+            <span className="text-[10px] sm:text-xs font-semibold text-emerald-600 bg-emerald-50 px-1.5 sm:px-2 py-0.5 rounded-full border border-emerald-200/80">
+              {overallPercent}%
             </span>
           </div>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
-            {approvedSections} of {totalSections} sections published
+          <p className="text-[11px] sm:text-xs text-slate-400 mt-1 font-medium truncate">
+            {approvedSections}/{totalSections} published
           </p>
         </div>
 
@@ -266,21 +266,21 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigateToSectio
           onClick={() => onNavigateTab('library')}
           role="button"
           tabIndex={0}
-          className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-indigo-300 hover:-translate-y-0.5 transition-all cursor-pointer group select-none"
+          className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-indigo-300 hover:-translate-y-0.5 transition-all cursor-pointer group select-none"
         >
           <div className="flex items-center justify-between text-slate-500 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-indigo-600 transition-colors">
-              Curriculum Chapters
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-indigo-600 transition-colors truncate">
+              Chapters
             </span>
-            <div className="w-8 h-8 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 group-hover:scale-110 transition-transform">
-              <Layers className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 group-hover:scale-110 transition-transform shrink-0">
+              <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <div className="font-display text-3xl font-bold text-slate-900 tracking-tight">
+          <div className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
             {chapters.length}
           </div>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
-            Grade 10 Mathematics standard
+          <p className="text-[11px] sm:text-xs text-slate-400 mt-1 font-medium truncate">
+            Grade 10 Math standard
           </p>
         </div>
 
@@ -289,21 +289,21 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigateToSectio
           onClick={() => onNavigateTab(isAdmin ? 'publishing' : 'library')}
           role="button"
           tabIndex={0}
-          className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-purple-300 hover:-translate-y-0.5 transition-all cursor-pointer group select-none"
+          className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-purple-300 hover:-translate-y-0.5 transition-all cursor-pointer group select-none"
         >
           <div className="flex items-center justify-between text-slate-500 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-purple-600 transition-colors">
-              {isAdmin ? 'Publishing Status' : 'Curriculum Guide'}
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-purple-600 transition-colors truncate">
+              {isAdmin ? 'Publishing' : 'Guide'}
             </span>
-            <div className="w-8 h-8 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600 group-hover:scale-110 transition-transform">
-              <Printer className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600 group-hover:scale-110 transition-transform shrink-0">
+              <Printer className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <div className="font-display text-3xl font-bold text-purple-700 tracking-tight">
+          <div className="font-display text-2xl sm:text-3xl font-bold text-purple-700 tracking-tight">
             {overallPercent}%
           </div>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
-            {isAdmin ? 'Canonical assembly readiness' : 'Overall guidebook coverage'}
+          <p className="text-[11px] sm:text-xs text-slate-400 mt-1 font-medium truncate">
+            {isAdmin ? 'Readiness status' : 'Guide coverage'}
           </p>
         </div>
       </div>

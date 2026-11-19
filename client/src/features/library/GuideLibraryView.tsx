@@ -154,22 +154,22 @@ export const GuideLibraryView: React.FC<GuideLibraryViewProps> = ({ onNavigateTo
   return (
     <div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/90 shadow-2xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 shadow-2xs">
         <div>
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex items-center gap-2 mb-1 flex-wrap">
             <span className="bg-brand-50 text-brand-700 text-xs px-2.5 py-0.5 rounded-full font-bold border border-brand-200/80">
               {selectedSubject?.grade} • {selectedSubject?.name}
             </span>
-            <span className="text-slate-300 text-xs">•</span>
+            <span className="text-slate-300 text-xs hidden sm:inline">•</span>
             <span className="text-xs text-slate-500 font-medium">State Curriculum Framework</span>
           </div>
-          <h1 className="font-display font-bold text-2xl text-slate-900 tracking-tight">Curriculum Library</h1>
+          <h1 className="font-display font-bold text-xl sm:text-2xl text-slate-900 tracking-tight">Curriculum Library</h1>
           <p className="text-xs text-slate-500 mt-1 max-w-2xl leading-relaxed">
             Common Collaboration Model — Any active registered volunteer can create, edit, and contribute to chapters and sections across the guide without assignment gates.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
           <span className="text-xs text-slate-400 font-medium">Academic Year:</span>
           <span className="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl border border-slate-200">
             {selectedSubject?.academicYear || '2026-2027'}
@@ -371,12 +371,12 @@ export const GuideLibraryView: React.FC<GuideLibraryViewProps> = ({ onNavigateTo
                         </div>
 
                         {/* Action Buttons */}
-                        <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                        <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                           {/* If approved content is available, any active registered volunteer can read it */}
                           {hasApproved && (
                             <button
                               onClick={() => onNavigateToSection(section._id, 'read')}
-                              className="px-3.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5"
+                              className="w-full sm:w-auto justify-center px-3.5 py-2 sm:py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               <span>Read Approved</span>
@@ -387,7 +387,9 @@ export const GuideLibraryView: React.FC<GuideLibraryViewProps> = ({ onNavigateTo
                           {isActive && !isLocked && (
                             <button
                               onClick={() => onNavigateToSection(section._id, 'edit')}
-                              className="px-4 py-1.5 bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-xs font-semibold shadow-xs transition-all flex items-center gap-1.5 active:scale-95"
+                              className={`w-full sm:w-auto justify-center px-4 py-2 sm:py-1.5 bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-xs font-semibold shadow-xs transition-all flex items-center gap-1.5 active:scale-95 ${
+                                !hasApproved ? 'col-span-2 sm:col-span-1' : ''
+                              }`}
                             >
                               <FileEdit className="w-3.5 h-3.5" />
                               <span>{contrib ? 'Edit Section' : 'Start Draft'}</span>
@@ -397,7 +399,7 @@ export const GuideLibraryView: React.FC<GuideLibraryViewProps> = ({ onNavigateTo
                           {isLocked && (
                             <span
                               title="This section draft is currently frozen under administrator review."
-                              className="inline-flex items-center gap-1.5 text-xs text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl cursor-default font-medium"
+                              className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 text-xs text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl cursor-default font-medium"
                             >
                               <Clock className="w-3.5 h-3.5 text-amber-600" />
                               <span>Under Review</span>

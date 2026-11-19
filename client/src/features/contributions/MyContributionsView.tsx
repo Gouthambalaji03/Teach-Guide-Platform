@@ -63,10 +63,10 @@ export const MyContributionsView: React.FC<MyContributionsViewProps> = ({
   return (
     <div className="space-y-6 pb-16">
       {/* Header Banner */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="font-display font-bold text-2xl text-slate-900 tracking-tight">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h1 className="font-display font-bold text-xl sm:text-2xl text-slate-900 tracking-tight">
               My Collaborative Contributions
             </h1>
             <span className="bg-brand-50 text-brand-700 text-xs px-2.5 py-0.5 rounded-full font-bold border border-brand-200">
@@ -80,7 +80,7 @@ export const MyContributionsView: React.FC<MyContributionsViewProps> = ({
 
         <button
           onClick={() => onNavigateTab('library')}
-          className="px-4 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-xl shadow-xs transition-all flex items-center gap-2 shrink-0 self-start sm:self-auto"
+          className="w-full sm:w-auto justify-center px-4 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-xl shadow-xs transition-all flex items-center gap-2 shrink-0 self-start sm:self-auto"
         >
           <BookOpen className="w-4 h-4" />
           <span>Browse All Sections</span>
@@ -88,7 +88,7 @@ export const MyContributionsView: React.FC<MyContributionsViewProps> = ({
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1">
         {[
           { key: 'all', label: `All (${contributions.length})` },
           { key: 'draft', label: `Drafts (${contributions.filter((c) => c.workflowStatus === 'draft').length})` },
@@ -197,7 +197,7 @@ export const MyContributionsView: React.FC<MyContributionsViewProps> = ({
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                   {contrib.workflowStatus === 'approved' && (
                     <button
                       onClick={() => onNavigateToSection(sectionId, 'read')}
@@ -223,7 +223,7 @@ export const MyContributionsView: React.FC<MyContributionsViewProps> = ({
                       className="px-4 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold rounded-xl transition-all inline-flex items-center gap-1.5 ml-auto"
                     >
                       <Clock className="w-3.5 h-3.5" />
-                      <span>Under Review (Read Only)</span>
+                      <span>Under Review</span>
                     </button>
                   )}
                 </div>

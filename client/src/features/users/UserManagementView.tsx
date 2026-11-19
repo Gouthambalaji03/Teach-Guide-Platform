@@ -103,10 +103,10 @@ export const UserManagementView: React.FC = () => {
   return (
     <div className="space-y-6 pb-16">
       {/* Header */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="font-display font-bold text-2xl text-slate-900 tracking-tight">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h1 className="font-display font-bold text-xl sm:text-2xl text-slate-900 tracking-tight">
               User & Access Management
             </h1>
             <span className="bg-indigo-50 text-indigo-700 text-xs px-2.5 py-0.5 rounded-full font-bold border border-indigo-200">
@@ -119,12 +119,12 @@ export const UserManagementView: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 text-center">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-3 w-full sm:w-auto">
+          <div className="bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 text-center">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Users</span>
             <span className="font-display font-bold text-lg text-slate-900">{users.length}</span>
           </div>
-          <div className="bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-200 text-center">
+          <div className="bg-emerald-50 px-3.5 py-2 rounded-xl border border-emerald-200 text-center">
             <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 block">Active</span>
             <span className="font-display font-bold text-lg text-emerald-800">
               {users.filter((u) => u.accountStatus === 'active').length}
@@ -143,9 +143,9 @@ export const UserManagementView: React.FC = () => {
         >
           <div className="flex items-center gap-2">
             {notice.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             ) : (
-              <AlertCircle className="w-4 h-4 text-rose-600" />
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
             )}
             <span>{notice.message}</span>
           </div>
@@ -156,7 +156,7 @@ export const UserManagementView: React.FC = () => {
       )}
 
       {/* Search & Filters */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative w-full sm:w-72">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -168,11 +168,11 @@ export const UserManagementView: React.FC = () => {
           />
         </div>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-2 w-full sm:w-auto">
           <select
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value as any)}
-            className="px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-medium"
+            className="w-full sm:w-auto px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-medium"
           >
             <option value="all">All Roles</option>
             <option value="volunteer">Volunteers</option>
@@ -182,7 +182,7 @@ export const UserManagementView: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
-            className="px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-medium"
+            className="w-full sm:w-auto px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-medium"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active Accounts</option>
@@ -191,8 +191,89 @@ export const UserManagementView: React.FC = () => {
         </div>
       </div>
 
-      {/* Users Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      {/* Mobile User Cards View (< md) */}
+      <div className="block md:hidden space-y-3">
+        {filteredUsers.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-xs">
+            No users match the search criteria.
+          </div>
+        ) : (
+          filteredUsers.map((targetUser) => {
+            const isSelf = String(targetUser._id) === String(currentUser?._id);
+            const isActionLoading = actionLoadingId === targetUser._id;
+
+            return (
+              <div
+                key={targetUser._id}
+                className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-3"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <h3 className="font-semibold text-slate-900 text-sm truncate">{targetUser.name}</h3>
+                    <p className="text-[11px] text-slate-400 font-mono truncate">{targetUser.email}</p>
+                  </div>
+                  <div className="flex flex-col items-end gap-1 shrink-0">
+                    {targetUser.role === 'admin' ? (
+                      <span className="inline-flex items-center gap-1 bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                        <ShieldCheck className="w-3 h-3 text-indigo-600" /> Admin
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                        <UserCheck className="w-3 h-3 text-emerald-600" /> Volunteer
+                      </span>
+                    )}
+
+                    {targetUser.accountStatus === 'active' ? (
+                      <span className="inline-flex items-center gap-1 text-emerald-700 text-[10px] font-semibold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Active
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 text-rose-700 text-[10px] font-semibold bg-rose-50 border border-rose-200 px-1.5 py-0.2 rounded">
+                        <UserX className="w-3 h-3 text-rose-600" /> Suspended
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-100">
+                  <span className="truncate">Centre: <strong className="text-slate-700 font-medium">{targetUser.centreId || 'Main Centre'}</strong></span>
+                  <span className="text-[11px] text-slate-400 shrink-0">
+                    {targetUser.createdAt ? new Date(targetUser.createdAt).toLocaleDateString() : '—'}
+                  </span>
+                </div>
+
+                {/* Mobile Action Buttons */}
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+                  <button
+                    onClick={() => handleToggleStatus(targetUser)}
+                    disabled={isSelf || isActionLoading}
+                    title={isSelf ? 'Cannot suspend your own account' : targetUser.accountStatus === 'active' ? 'Suspend Account' : 'Reactivate Account'}
+                    className={`w-full py-2 rounded-xl text-xs font-semibold transition-all disabled:opacity-40 text-center ${
+                      targetUser.accountStatus === 'active'
+                        ? 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200'
+                        : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200'
+                    }`}
+                  >
+                    {targetUser.accountStatus === 'active' ? 'Suspend' : 'Activate'}
+                  </button>
+
+                  <button
+                    onClick={() => handleToggleRole(targetUser)}
+                    disabled={isSelf || isActionLoading}
+                    title={isSelf ? 'Cannot demote yourself' : targetUser.role === 'admin' ? 'Demote to Volunteer' : 'Promote to Admin'}
+                    className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-all disabled:opacity-40 text-center"
+                  >
+                    {targetUser.role === 'admin' ? 'Make Volunteer' : 'Make Admin'}
+                  </button>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Users Desktop Table (hidden on mobile, visible md+) */}
+      <div className="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs divide-y divide-slate-100">
             <thead className="bg-slate-50/70 text-slate-500 uppercase tracking-wider text-[10px] font-bold">

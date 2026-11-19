@@ -150,10 +150,10 @@ export const CurriculumManagerView: React.FC = () => {
   return (
     <div className="space-y-6 pb-16">
       {/* Header */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="font-display font-bold text-2xl text-slate-900 tracking-tight">Curriculum Builder</h1>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h1 className="font-display font-bold text-xl sm:text-2xl text-slate-900 tracking-tight">Curriculum Builder</h1>
             <span className="bg-indigo-50 text-indigo-700 text-xs px-2.5 py-0.5 rounded-full font-bold border border-indigo-200">
               Open Collaboration
             </span>
@@ -163,13 +163,13 @@ export const CurriculumManagerView: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
           <button
             onClick={() => {
               setNewChapterOrder(chapters.length);
               setChapterModalOpen(true);
             }}
-            className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl shadow-xs transition-all flex items-center gap-1.5"
+            className="w-full sm:w-auto justify-center px-3 sm:px-4 py-2 sm:py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl shadow-xs transition-all flex items-center gap-1.5"
           >
             <FolderPlus className="w-4 h-4" />
             <span>Add Chapter</span>
@@ -180,7 +180,7 @@ export const CurriculumManagerView: React.FC = () => {
               setSectionModalOpen(true);
             }}
             disabled={!selectedChapterId}
-            className="px-4 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-xl shadow-xs transition-all flex items-center gap-1.5 disabled:opacity-50"
+            className="w-full sm:w-auto justify-center px-3 sm:px-4 py-2 sm:py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-xl shadow-xs transition-all flex items-center gap-1.5 disabled:opacity-50"
           >
             <FilePlus className="w-4 h-4" />
             <span>Add Section</span>
@@ -228,17 +228,18 @@ export const CurriculumManagerView: React.FC = () => {
                 <button
                   key={chap._id}
                   onClick={() => handleSelectChapter(chap._id)}
-                  className={`w-full text-left p-4 transition-all flex items-center justify-between ${
+                  className={`w-full text-left p-3.5 sm:p-4 transition-all flex items-center justify-between gap-2 ${
                     isSelected ? 'bg-brand-50 text-brand-900 border-l-4 border-brand-600 font-semibold' : 'hover:bg-slate-50 text-slate-700'
                   }`}
                 >
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <span className="text-[10px] uppercase font-bold text-slate-400 block">
                       {chap.isCourseLevel ? 'Framework' : `Chapter ${chap.order}`}
                     </span>
                     <p className="text-xs truncate font-medium">{chap.title}</p>
+                    <span className="text-[10px] text-slate-400 font-mono block sm:hidden truncate mt-0.5">/{chap.slug}</span>
                   </div>
-                  <span className="text-[11px] text-slate-400 font-mono">/{chap.slug}</span>
+                  <span className="hidden sm:inline-block text-[11px] text-slate-400 font-mono shrink-0">/{chap.slug}</span>
                 </button>
               );
             })}

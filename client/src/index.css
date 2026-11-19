@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 @layer base {
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+  }
+
   body {
     @apply bg-slate-50 text-slate-900;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -51,11 +57,21 @@
 /* TipTap ProseMirror styles */
 .tiptap-editor .ProseMirror {
   outline: none;
-  min-height: 400px;
-  padding: 1.5rem;
-  font-size: 1.05rem;
-  line-height: 1.75;
+  min-height: 320px;
+  padding: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
   color: #1e293b;
+  overflow-x: hidden;
+}
+
+@media (min-width: 640px) {
+  .tiptap-editor .ProseMirror {
+    min-height: 400px;
+    padding: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
 }
 
 .tiptap-editor .ProseMirror p.is-editor-empty:first-child::before {
@@ -144,12 +160,12 @@
 .tiptap-editor img,
 .tiptap-editor .ProseMirror img {
   display: block;
-  max-width: 460px;
+  max-width: min(100%, 460px);
   max-height: 340px;
   width: auto;
   height: auto;
   object-fit: contain;
-  margin: 1.5rem auto;
+  margin: 1.25rem auto;
   border-radius: 0.75rem;
   border: 1px solid #e2e8f0;
   background-color: #f8fafc;
@@ -170,19 +186,19 @@
 /* Size presets for figures */
 .tiptap-editor img[data-size="small"],
 .tiptap-editor .ProseMirror img[data-size="small"] {
-  max-width: 260px;
+  max-width: min(100%, 260px);
   max-height: 200px;
 }
 
 .tiptap-editor img[data-size="medium"],
 .tiptap-editor .ProseMirror img[data-size="medium"] {
-  max-width: 460px;
+  max-width: min(100%, 460px);
   max-height: 340px;
 }
 
 .tiptap-editor img[data-size="large"],
 .tiptap-editor .ProseMirror img[data-size="large"] {
-  max-width: 680px;
+  max-width: min(100%, 680px);
   max-height: 480px;
 }
 

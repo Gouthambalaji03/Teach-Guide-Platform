@@ -52,7 +52,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+    <div className="min-h-screen bg-slate-50 flex flex-col font-sans overflow-x-hidden w-full">
       <Navbar
         currentTab={currentTab}
         onSelectTab={(tab) => {
@@ -62,7 +62,7 @@ export const App: React.FC = () => {
         pendingReviewCount={pendingReviewCount}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-8">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-8 pb-10 min-w-0 overflow-x-hidden">
         {currentTab === 'dashboard' && (
           <DashboardView
             onNavigateToSection={handleNavigateToSection}
